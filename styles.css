@@ -2881,3 +2881,221 @@ a {
         align-items: flex-end;
     }
 }
+
+/* ===== Featured Work: flex grid so a short last row is centred ===== */
+.work-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.work-grid > .work-card {
+    width: auto;
+    flex: 0 0 calc((100% - 4.5rem) / 4);
+}
+
+@media (max-width: 1200px) {
+    .work-grid > .work-card {
+        flex-basis: calc((100% - 3rem) / 3);
+    }
+}
+
+@media (max-width: 992px) {
+    .work-grid > .work-card {
+        flex-basis: calc((100% - 1.5rem) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    .work-grid > .work-card {
+        flex-basis: 100%;
+    }
+}
+
+/* ===== Testimonials ===== */
+.testimonials {
+    position: relative;
+}
+
+.testimonials::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+    box-shadow: 0 0 20px var(--accent-primary);
+}
+
+.testimonials .section-container {
+    max-width: 1300px;
+}
+
+.testimonial-feature {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 3rem 2.5rem;
+    margin-bottom: 2rem;
+    background: var(--gradient-glass);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+}
+
+.testimonial-feature:hover .card-glow {
+    opacity: 1;
+}
+
+.testimonial-feature > *:not(.card-glow) {
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-secondary);
+    margin-bottom: 1rem;
+}
+
+.testimonial-superpower {
+    font-family: var(--font-primary);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 22ch;
+    margin: 0 auto;
+    background: var(--gradient-blue-white);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.testimonial-words {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.testimonial-words span {
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 100px;
+    background: var(--gradient-subtle);
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--accent-secondary);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.1);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.testimonial-card {
+    position: relative;
+    padding: 1.75rem 1.5rem;
+    background: var(--gradient-glass);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-medium);
+}
+
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 2px;
+    background: var(--metallic-1);
+    background-size: 200% 200%;
+    animation: metallicShine 3s ease-in-out infinite;
+    opacity: 0.7;
+}
+
+.testimonial-card:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-glow);
+}
+
+.testimonial-card h3 {
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+}
+
+.testimonial-card p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.testimonial-quotes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.testimonial-quotes blockquote {
+    margin: 0;
+    padding: 1.5rem 1.75rem;
+    border-left: 3px solid var(--accent-primary);
+    border-radius: 0 16px 16px 0;
+    background: var(--gradient-subtle);
+}
+
+.testimonial-quotes p {
+    font-family: var(--font-primary);
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--text-primary);
+}
+
+.testimonial-quotes cite {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    font-style: normal;
+    color: var(--text-muted);
+}
+
+@media (max-width: 1100px) {
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .testimonial-quotes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-feature {
+        padding: 2.25rem 1.5rem;
+    }
+}

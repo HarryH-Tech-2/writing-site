@@ -817,45 +817,107 @@ document.querySelectorAll('a.todo-link[href="#"]').forEach((link) => {
     link.addEventListener('click', (e) => e.preventDefault());
 });
 
-// ===== Side Projects Carousel =====
+// ===== Side Projects Carousel (infinite loop) =====
 (() => {
     const track = document.querySelector('.carousel-track');
     if (!track) return;
-    const cards = Array.from(track.querySelectorAll('.project-card'));
+    const carousel = track.closest('.carousel');
+    const originals = Array.from(track.querySelectorAll('.project-card'));
+    const n = originals.length;
     const prev = document.querySelector('.carousel-btn.prev');
     const next = document.querySelector('.carousel-btn.next');
     const dotsWrap = document.querySelector('.carousel-dots');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const step = () => cards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
-    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    // Clone the set before and after the originals so there is always a card to scroll to.
+    const makeClone = (card) => {
+        const c = card.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.setAttribute('inert', '');
+        c.classList.add('is-clone');
+        return c;
+    };
+    originals.slice().reverse().forEach((card) => track.prepend(makeClone(card)));
+    originals.forEach((card) => track.append(makeClone(card)));
 
-    const dots = cards.map((card, i) => {
+    const step = () => originals[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    const index = () => Math.round(track.scrollLeft / step());
+
+    const jumpTo = (i) => {
+        track.style.scrollBehavior = 'auto';
+        track.style.scrollSnapType = 'none';
+        track.scrollLeft = i * step();
+        track.offsetHeight; // flush before restoring smooth scrolling
+        track.style.scrollBehavior = '';
+        track.style.scrollSnapType = '';
+    };
+
+    const dots = originals.map((card, i) => {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'carousel-dot';
         dot.setAttribute('aria-label', 'Show ' + card.querySelector('.project-title').textContent);
-        dot.addEventListener('click', () => track.scrollTo({ left: Math.min(i * step(), maxScroll()) }));
+        dot.addEventListener('click', () => {
+            const cur = index();
+            const target = cur - (((cur - n) % n) + n) % n + i;
+            track.scrollTo({ left: target * step() });
+        });
         dotsWrap.appendChild(dot);
         return dot;
     });
 
-    const update = () => {
-        const atEnd = track.scrollLeft >= maxScroll() - 4;
-        const idx = atEnd ? cards.length - 1 : Math.round(track.scrollLeft / step());
-        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-        prev.disabled = track.scrollLeft <= 4;
-        next.disabled = atEnd;
+    const updateDots = () => {
+        const active = ((index() - n) % n + n) % n;
+        dots.forEach((d, i) => d.classList.toggle('active', i === active));
     };
 
-    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
-    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    // Once scrolling settles, quietly move back into the middle (original) set.
+    const normalise = () => {
+        const i = index();
+        if (i < n) jumpTo(i + n);
+        else if (i >= 2 * n) jumpTo(i - n);
+        updateDots();
+    };
+
+    // Normalise when scrolling settles (scrollend where supported, plus a debounce fallback for swipes).
+    let settleTimer;
+    track.addEventListener('scrollend', normalise);
+    track.addEventListener('scroll', () => {
+        updateDots();
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(normalise, 200);
+    }, { passive: true });
+
+    const go = (dir) => {
+        // Make sure there's always a card on the side we're heading to before moving.
+        const i = index();
+        if (i < n) jumpTo(i + n);
+        else if (i >= 2 * n) jumpTo(i - n);
+        track.scrollBy({ left: dir * step() });
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(normalise, 700);
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
     track.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step() }); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step() }); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
     });
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-    window.addEventListener('resize', update);
-    update();
+
+    // Gentle autoplay, paused while the visitor is interacting.
+    let paused = false;
+    ['mouseenter', 'focusin', 'touchstart'].forEach((ev) => carousel.addEventListener(ev, () => { paused = true; }, { passive: true }));
+    ['mouseleave', 'focusout'].forEach((ev) => carousel.addEventListener(ev, () => { paused = false; }));
+    carousel.addEventListener('touchend', () => setTimeout(() => { paused = false; }, 4000), { passive: true });
+    if (!reduceMotion) {
+        setInterval(() => {
+            if (!paused && !document.hidden) go(1);
+        }, 5000);
+    }
+
+    window.addEventListener('resize', () => jumpTo(index()));
+    jumpTo(n);
+    updateDots();
 })();
 
 // ===== Recent Work dropdowns =====
