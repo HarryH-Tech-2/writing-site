@@ -816,3 +816,44 @@ if (footerEgg) {
 document.querySelectorAll('a.todo-link[href="#"]').forEach((link) => {
     link.addEventListener('click', (e) => e.preventDefault());
 });
+
+// ===== Side Projects Carousel =====
+(() => {
+    const track = document.querySelector('.carousel-track');
+    if (!track) return;
+    const cards = Array.from(track.querySelectorAll('.project-card'));
+    const prev = document.querySelector('.carousel-btn.prev');
+    const next = document.querySelector('.carousel-btn.next');
+    const dotsWrap = document.querySelector('.carousel-dots');
+
+    const step = () => cards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+
+    const dots = cards.map((card, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        dot.setAttribute('aria-label', 'Show ' + card.querySelector('.project-title').textContent);
+        dot.addEventListener('click', () => track.scrollTo({ left: Math.min(i * step(), maxScroll()) }));
+        dotsWrap.appendChild(dot);
+        return dot;
+    });
+
+    const update = () => {
+        const atEnd = track.scrollLeft >= maxScroll() - 4;
+        const idx = atEnd ? cards.length - 1 : Math.round(track.scrollLeft / step());
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        prev.disabled = track.scrollLeft <= 4;
+        next.disabled = atEnd;
+    };
+
+    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step() }); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step() }); }
+    });
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    update();
+})();
