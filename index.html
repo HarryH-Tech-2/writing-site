@@ -1,602 +1,383 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harry H | Writer & Content Strategist</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234F46E5'/%3E%3Cstop offset='100%25' style='stop-color:%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3Cpath d='M65 25L75 35L40 70L25 75L30 60Z' fill='white'/%3E%3Cpath d='M62 28L72 38' stroke='%234F46E5' stroke-width='2'/%3E%3C/svg%3E">
+    <title>Harry Harrison | Marketing Strategist for Fintech, SaaS &amp; AI</title>
+    <meta name="description" content="Marketing strategist for fintech, SaaS and AI. Content strategy, SEO and AEO, launch campaigns, lifecycle email and developer marketing for Meta, PayPal and J.P. Morgan Payments.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1A33'/%3E%3Cpath d='M18 46V18h6v11h16V18h6v28h-6V35H24v11z' fill='%23F1F3F6'/%3E%3Crect x='40' y='40' width='6' height='6' fill='%232340E0'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="bg-gradient"></div>
-    <div class="bg-grid"></div>
-    <div id="particles-js"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Cursor Effect -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-logo" id="nav-logo">
-            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path class="logo-pen" d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
-                <path class="logo-line" d="M15 5l4 4"/>
-            </svg>
-        </div>
-        <div class="nav-links">
-            <a href="#about" class="nav-link">About</a>
-            <a href="#work" class="nav-link">Work</a>
-            <a href="#faq" class="nav-link">FAQ</a>
-            <a href="https://www.linkedin.com/in/harry-harrison/" target="_blank" rel="noopener noreferrer" class="nav-link">LinkedIn</a>
-            <a href="https://drive.google.com/file/d/1x9jJyMCsBz6ntd-fJBoHP0MfqsppEa3x/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-link">Resume</a>
-            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="5"/>
-                    <line x1="12" y1="1" x2="12" y2="3"/>
-                    <line x1="12" y1="21" x2="12" y2="23"/>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                    <line x1="1" y1="12" x2="3" y2="12"/>
-                    <line x1="21" y1="12" x2="23" y2="12"/>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                </svg>
-                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                </svg>
-            </button>
-            <a href="#contact" class="nav-link cta-btn">Let's Talk</a>
-        </div>
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu">
-        <a href="#about" class="mobile-link">About</a>
-        <a href="#work" class="mobile-link">Work</a>
-        <a href="#faq" class="mobile-link">FAQ</a>
-        <a href="https://www.linkedin.com/in/harry-harrison/" target="_blank" rel="noopener noreferrer" class="mobile-link">LinkedIn</a>
-        <a href="https://drive.google.com/file/d/1x9jJyMCsBz6ntd-fJBoHP0MfqsppEa3x/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="mobile-link">Resume</a>
-        <a href="#contact" class="mobile-link">Let's Talk</a>
-        <button class="mobile-theme-toggle" id="mobile-theme-toggle">
-            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="5"/>
-                <line x1="12" y1="1" x2="12" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="23"/>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                <line x1="1" y1="12" x2="3" y2="12"/>
-                <line x1="21" y1="12" x2="23" y2="12"/>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            </svg>
-            <span class="theme-text">Light Mode</span>
-        </button>
-    </div>
-
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
-                <span class="title-line">Crafting Stories</span>
-                <span class="title-line gradient-text">That Convert</span>
-            </h1>
-            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300">
-                I'm <span class="highlight">Harry</span>, a content creator and strategist with <span class="highlight">6+ years</span> of experience building scalable systems, managing workflows, and growing technology and business content for companies around the world.
-            </p>
-            <div class="hero-clients" data-aos="fade-up" data-aos-delay="400">
-                <span class="clients-label">Trusted by</span>
-                <div class="clients-logos">
-                    <span class="client-name">J.P. Morgan</span>
-                    <span class="client-divider">•</span>
-                    <span class="client-name">Money.com</span>
-                    <span class="client-divider">•</span>
-                    <span class="client-name">N.P. Digital</span>
-                    <span class="client-divider">•</span>
-                    <span class="client-name">Solana Company</span>
-                </div>
-            </div>
-            <div class="hero-cta" data-aos="fade-up" data-aos-delay="500">
-                <a href="#contact" class="btn btn-primary">
-                    <span>Work Together</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                    </svg>
-                </a>
-                <a href="#work" class="btn btn-secondary">
-                    <span>View My Work</span>
-                </a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="#top" class="wordmark" aria-label="Harry Harrison, back to top">Harry Harrison</a>
+            <nav class="nav" aria-label="Main">
+                <a href="#work">Work</a>
+                <a href="#results">Results</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="https://drive.google.com/file/d/1x9jJyMCsBz6ntd-fJBoHP0MfqsppEa3x/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+                </button>
+                <a href="#contact" class="btn btn-solid btn-small">Get in touch</a>
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+                    <span></span><span></span>
+                </button>
             </div>
         </div>
-        <div class="hero-visual">
-            <div class="floating-card card-1">
-                <div class="card-icon">📝</div>
-                <span>Long-form Content</span>
-            </div>
-            <div class="floating-card card-2">
-                <div class="card-icon">🎯</div>
-                <span>AEO & SEO Optimized</span>
-            </div>
-            <div class="floating-card card-3">
-                <div class="card-icon">💼</div>
-                <span>B2B & Tech</span>
-            </div>
-            <div class="floating-card card-4">
-                <div class="card-icon">📊</div>
-                <span>Case Studies</span>
-            </div>
-            <div class="floating-card card-5">
-                <div class="card-icon">📚</div>
-                <span>Technical Docs</span>
-            </div>
-            <div class="floating-card card-6">
-                <div class="card-icon">💼</div>
-                <span>LinkedIn</span>
-            </div>
-            <div class="floating-card card-7">
-                <div class="card-icon">🧭</div>
-                <span>Content Strategy</span>
-            </div>
-            <div class="floating-card card-8">
-                <div class="card-icon">📧</div>
-                <span>Email Marketing</span>
-            </div>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+            <a href="#work">Work</a>
+            <a href="#results">Results</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="https://drive.google.com/file/d/1x9jJyMCsBz6ntd-fJBoHP0MfqsppEa3x/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+            <a href="#contact">Get in touch</a>
+        </nav>
+    </header>
 
-            <div class="orbit-ring"></div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-            <span>Scroll to explore</span>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="section-container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag">About Me</span>
-                <h2 class="section-title">Make an Impact</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-text" data-aos="fade-right">
-                    <p class="about-lead">
-                        I turn complicated ideas into content that people understand and enjoy — and make sure it reaches them.
-                    </p>
-                    <p>
-                       From blog strategy and SEO/AEO content to email campaigns and video scripts, I've <strong>built and managed end-to-end content programs</strong> handling the full creation and marketing lifecycle so your content works harder and lasts longer.  
-                    </p>
-                    <p>
-                    I use AI as a starting point, then get my hands dirty refining every piece until it sounds unmistakably human. My sweet spot is technology and business, but I've delivered across industries from investing to travel and pick up new verticals fast.
-                    </p>
-                    <div class="about-stats">
-                        <div class="stat-item">
-                            <span class="stat-number" data-count="6">0</span><span class="stat-suffix">+</span>
-                            <span class="stat-label">Years Experience</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" data-count="100">0</span><span class="stat-suffix">+</span>
-                            <span class="stat-label">Articles Published</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" data-count="50">0</span><span class="stat-suffix">+</span>
-                            <span class="stat-label">Happy Clients</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-skills" data-aos="fade-left">
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                            </svg>
-                        </div>
-                        <h3>Web3 & Blockchain</h3>
-                        <p>Expertise in cryptocurrency, DeFi, and blockchain technology content.</p>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                            </svg>
-                        </div>
-                        <h3>Finance & Fintech</h3>
-                        <p>Clear, compliant financial content that builds trust and authority.</p>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                                <line x1="8" y1="21" x2="16" y2="21"/>
-                                <line x1="12" y1="17" x2="12" y2="21"/>
-                            </svg>
-                        </div>
-                        <h3>Technology</h3>
-                        <p>Technical writing that makes complex topics accessible and engaging.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Work Section -->
-    <section class="work" id="work">
-        <div class="section-container">
-            <div class="section-header" data-aos="fade-up">
-                <h2 class="section-title">Featured Work</h2>
-            </div>
-
-            <div class="work-filters" data-aos="fade-up" data-aos-delay="100">
-                <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="web3">Web3</button>
-                <button class="filter-btn" data-filter="finance">Finance</button>
-                <button class="filter-btn" data-filter="tech">Technology</button>
-            </div>
-
-            <div class="work-grid">
-                <!-- 2025 Projects -->
-                <article class="work-card featured" data-category="web3" data-aos="fade-up" data-aos-delay="100" data-url="https://www.solanacompany.co/blogs/what-is-solana-used-for">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">What is Solana Used For?</h3>
-                        <p class="card-description">Led end-to-end content strategy and SEO-optimized writing for Solana's ecosystem explainer series. Researched keyword gaps, built the content brief, and managed the full production lifecycle.</p>
-                        <ul class="card-results">
-                            <li>+42% organic traffic to the blog</li>
-                        </ul>
-                        <div class="card-meta">
-                            <span class="card-year">Solana Company</span>
-                            <span class="card-type">2025</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://www.solanacompany.co/blogs/what-is-solana-used-for" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card featured" data-category="tech" data-aos="fade-up" data-aos-delay="125" data-url="https://rockpaperreality.com/insights/ar-use-cases/augmented-reality-for-events/">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">Augmented Reality for Events</h3>
-                        <p class="card-description">Managed content strategy and wrote an in-depth industry guide on AR for live events and exhibitions. Handled keyword research, content planning, and SEO optimization from brief to publish.</p>
-                        <ul class="card-results">
-                            <li>3x engagement vs. previous content</li>
-                            <li>#1 for target keyword (AR in Events)</li>
-                        </ul>
-                        <div class="card-meta">
-                            <span class="card-year">Rock Paper Reality</span>
-                            <span class="card-type">2025</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://rockpaperreality.com/insights/ar-use-cases/augmented-reality-for-events/" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card featured" data-category="tech" data-aos="fade-up" data-aos-delay="150" data-url="https://hqsoftwarelab.com/blog/virtual-reality-trends/">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">Top 10 VR Trends of 2026</h3>
-                        <p class="card-description">Researched and wrote a trend-driven thought leadership piece targeting high-volume keywords to attract technology decision-makers. Covered VR hardware, AI integration, and enterprise adoption to drive inbound leads for HQSoftware's development services.</p>
-                        <div class="card-meta">
-                            <span class="card-year">HQSoftware</span>
-                            <span class="card-type">2026</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://hqsoftwarelab.com/blog/virtual-reality-trends/" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card featured" data-category="tech" data-aos="fade-up" data-aos-delay="250" data-url="https://accesto.com/blog/how-to-audit-your-php-codebase/">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">How to Audit Your PHP Codebase</h3>
-                        <p class="card-description">Owned strategy, technical research, and writing for a developer-focused guide mirroring Accesto's actual audit methodology. Targeted a high-intent keyword where searchers are actively experiencing the pain Accesto solves.</p>
-                        <ul class="card-results">
-                            <li>+28% page conversions</li>
-                            <li>Ranks for high-intent developer queries</li>
-                        </ul>
-                        <div class="card-meta">
-                            <span class="card-year">Accesto</span>
-                            <span class="card-type">2025</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://accesto.com/blog/how-to-audit-your-php-codebase/" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card featured" data-category="finance" data-aos="fade-up" data-aos-delay="300" data-url="https://etoro.tw/4akUMcN">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">Shopify Earnings Review</h3>
-                        <p class="card-description">Wrote rapid-turnaround earnings analysis combining quantitative financial data with accessible narrative. Researched SEC filings, analyst estimates, and historical performance to deliver publication-ready content within 48 hours of earnings release.</p>
-                        <div class="card-meta">
-                            <span class="card-year">eToro</span>
-                            <span class="card-type">2026</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://etoro.tw/4akUMcN" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 2024 Projects -->
-                <article class="work-card featured" data-category="finance" data-aos="fade-up" data-aos-delay="350" data-url="https://docs.google.com/document/d/1umY5GoinPfY2StfxRSF0lV8_YjLIx9ZvLwF3ACKoKeM/edit?usp=sharing">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">Embedded Payments Deep Dive</h3>
-                        <p class="card-description">Researched and wrote a white paper-grade strategic analysis covering embedded payment infrastructure, BaaS models, and competitive dynamics. Designed for executive decision-making and investor communications in a market projected to reach $138B+.</p>
-                        <div class="card-meta">
-                            <span class="card-type">2025</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://docs.google.com/document/d/1umY5GoinPfY2StfxRSF0lV8_YjLIx9ZvLwF3ACKoKeM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Featured Client Projects -->
-                <article class="work-card featured" data-category="web3" data-aos="fade-up" data-aos-delay="400" data-url="https://www.bitgo.com/resources/blog/what-is-a-multi-signature-wallet/">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">Multi-Signature Wallets & Crypto Security</h3>
-                        <p class="card-description">Led content strategy and wrote a thought leadership guide targeting institutional buyers evaluating crypto custody solutions. Built the content brief, conducted SME research, and managed the editorial process.</p>
-                        <ul class="card-results">
-                            <li>+35% uplift in demo requests</li>
-                            <li>Shared as sales enablement by BD team</li>
-                        </ul>
-                        <div class="card-meta">
-                            <span class="card-year">BitGo</span>
-                            <span class="card-type">2025</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://www.bitgo.com/resources/blog/what-is-a-multi-signature-wallet/" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card featured" data-category="web3" data-aos="fade-up" data-aos-delay="450" data-url="https://www.bitgo.com/resources/blog/blockchain-infrastructure-as-a-service/">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">Blockchain Infrastructure: Build vs. Buy</h3>
-                        <p class="card-description">Owned research and writing for a strategic analysis helping financial institutions weigh build vs. buy decisions for blockchain infrastructure. Became a key sales enablement asset used by BitGo's business development team in prospect conversations.</p>
-                        <div class="card-meta">
-                            <span class="card-year">BitGo</span>
-                            <span class="card-type">2025</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://www.bitgo.com/resources/blog/blockchain-infrastructure-as-a-service/" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card featured" data-category="web3" data-aos="fade-up" data-aos-delay="475" data-url="https://www.solanacompany.co/blogs/what-is-solana-staking">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">What is Solana Staking?</h3>
-                        <p class="card-description">Planned and wrote a beginner-friendly guide to staking SOL, targeting high-intent search queries with commercial proximity. Managed keyword research, content architecture, and SEO optimization.</p>
-                        <ul class="card-results">
-                            <li>Top-performing page on the site</li>
-                            <li>Captures featured snippet for target query</li>
-                        </ul>
-                        <div class="card-meta">
-                            <span class="card-year">Solana Company</span>
-                            <span class="card-type">2026</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://www.solanacompany.co/blogs/what-is-solana-staking" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card featured" data-category="finance" data-aos="fade-up" data-aos-delay="500" data-url="https://developer.payments.jpmorgan.com/docs/commerce/optimization-protection/capabilities/tokenization">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">Payment Tokenization Guide</h3>
-                        <p class="card-description">Wrote technical documentation for JP Morgan's developer portal, coordinating with engineering SMEs to produce task-oriented content covering implementation workflows, tokenization methods, and PCI compliance for enterprise merchants.</p>
-                        <div class="card-meta">
-                            <span class="card-year">JP Morgan</span>
-                            <span class="card-type">2025</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://developer.payments.jpmorgan.com/docs/commerce/optimization-protection/capabilities/tokenization" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card featured" data-category="finance" data-aos="fade-up" data-aos-delay="550" data-url="https://www.jpmorgan.com/payments/newsroom/commerce-solutions-nrf-2026">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">NRF 2026: Commerce Solutions Launch</h3>
-                        <p class="card-description">Led multi-channel content for JP Morgan Payments' flagship NRF 2026 presence. Wrote video scripts, email campaign sequences, and newsroom copy, managing stakeholder feedback across product marketing and compliance teams.</p>
-                        <div class="card-meta">
-                            <span class="card-year">JP Morgan</span>
-                            <span class="card-type">Jan 2026</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://www.jpmorgan.com/payments/newsroom/commerce-solutions-nrf-2026" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card featured" data-category="tech" data-aos="fade-up" data-aos-delay="600" data-url="https://rockpaperreality.com/insights/ar-use-cases/augmented-reality-in-fashion/">
-                    <div class="card-glow"></div>
-                    <div class="card-content">
-                        <h3 class="card-title">Augmented Reality in Fashion</h3>
-                        <p class="card-description">Managed end-to-end content production for an in-depth guide on AR in fashion retail, covering virtual try-ons and immersive shopping experiences. Handled keyword research, content brief, writing, and SEO optimization.</p>
-                        <ul class="card-results">
-                            <li>+45% session duration</li>
-                            <li>Reduced bounce rate on target landing page</li>
-                        </ul>
-                        <div class="card-meta">
-                            <span class="card-year">Rock Paper Reality</span>
-                            <span class="card-type">2025</span>
-                        </div>
-                        <div class="card-hover-content">
-                            <a href="https://rockpaperreality.com/insights/ar-use-cases/augmented-reality-in-fashion/" target="_blank" rel="noopener noreferrer" class="view-project">View Article →</a>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="faq" id="faq">
-        <div class="section-container">
-            <div class="section-header" data-aos="fade-up">
-                <h2 class="section-title">FAQs</h2>
-            </div>
-            <div class="faq-grid">
-                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
-                    <div class="faq-question">
-                        <h3>What industries do you work in?</h3>
-                        <div class="faq-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="5" x2="12" y2="19"></line>
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="faq-answer">
-                        <p>My deepest experience is in <strong>technology, SaaS, and Web3</strong>  — I've created and managed content for JP Morgan, BitGo, eToro, and Solana. That said, the systems I build (keyword strategy, editorial workflows, performance tracking) transfer across industries, and I pick up new verticals fast.</p>
-                    </div>
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" id="top">
+            <div class="wrap">
+                <p class="hero-kicker reveal">Marketing strategist for fintech, SaaS and AI</p>
+                <h1 class="hero-title reveal">I plan, write and run the marketing for products that take some explaining.</h1>
+                <p class="hero-lede reveal">Six years of content strategy, SEO and AEO, launch campaigns, lifecycle email and developer marketing. I set the strategy, build the plan, make the work and report on what it moved.</p>
+                <div class="hero-cta reveal">
+                    <a href="#work" class="btn btn-solid">See 2026 work</a>
+                    <a href="mailto:contact@harryh.tech" class="btn btn-line">contact@harryh.tech</a>
                 </div>
 
-                <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
-                    <div class="faq-question">
-                        <h3>Do you only write, or can you manage content too?</h3>
-                        <div class="faq-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="5" x2="12" y2="19"></line>
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Both. I handle the <strong>full content lifecycle</strong> — from strategy, keyword research, and editorial calendars through to writing, publishing, and performance tracking. I've managed content programs producing 100+ pieces per month, coordinated with freelance writers, and built editorial workflows from scratch. Whether you need a single article or someone to run your entire content operation, I can step in.</p>
-                    </div>
+                <div class="this-year reveal">
+                    <p class="this-year-label">This year I worked with</p>
+                    <ol class="this-year-list">
+                        <li>
+                            <a href="#case-meta">
+                                <span class="ty-name">Meta</span>
+                                <span class="ty-what">Launch marketing for the Muse AI models</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#case-paypal">
+                                <span class="ty-name">PayPal</span>
+                                <span class="ty-what">Developer campaigns, events and docs</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#case-jpm">
+                                <span class="ty-name">J.P. Morgan</span>
+                                <span class="ty-what">Thought leadership and launch content for Payments</span>
+                            </a>
+                        </li>
+                    </ol>
                 </div>
 
-                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
-                    <div class="faq-question">
-                        <h3>What does working with you look like?</h3>
-                        <div class="faq-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="5" x2="12" y2="19"></line>
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="faq-answer">
-                        <p>It depends on what you need. For content management engagements, I'll audit your existing content, build a strategy and editorial calendar, manage production — writing myself or coordinating writers — and report on performance. For standalone writing projects, I handle research, briefs, drafts, and revisions. Either way, you get someone who understands the full picture from SEO to publishing to analytics.</p>
-                    </div>
+                <div class="client-strip reveal">
+                    <span class="client-strip-label">Also</span>
+                    <ul>
+                        <li>BitGo</li>
+                        <li>Solana Company</li>
+                        <li>Money.com</li>
+                        <li>eToro</li>
+                        <li>Pantera Capital</li>
+                        <li>BairesDev</li>
+                        <li>Rock Paper Reality</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2026 case studies -->
+        <section class="section cases" id="work" aria-labelledby="work-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="section-title" id="work-title">Selected work, 2026</h2>
+                    <p class="section-intro">What I was hired to do, what I made, and what happened next.</p>
                 </div>
 
-                <div class="faq-item" data-aos="fade-up" data-aos-delay="250">
-                    <div class="faq-question">
-                        <h3>How do you measure content success?</h3>
-                        <div class="faq-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="5" x2="12" y2="19"></line>
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                            </svg>
+                <!-- META -->
+                <article class="case" id="case-meta">
+                    <div class="case-aside">
+                        <p class="case-client">Meta</p>
+                        <p class="case-year">2026</p>
+                        <dl class="case-facts">
+                            <div><dt>My role</dt><dd>Marketing strategist and writer, Muse model launches</dd></div>
+                            <div><dt>Channels</dt><dd>Developer blog, landing pages, event marketing</dd></div>
+                            <div><dt>Audience</dt><dd>Developers and AI builders</dd></div>
+                        </dl>
+                    </div>
+                    <div class="case-body">
+                        <h3 class="case-title">Launching the Muse model family to developers</h3>
+                        <p class="case-summary">Meta brought me in to help position its Muse AI models with developers. That meant explaining where each model fits, why a builder would choose it, and giving them a reason to try it now.</p>
+                        <div class="case-cols">
+                            <div>
+                                <h4>What I did</h4>
+                                <ul class="case-list">
+                                    <li>Wrote the developer blog post for the Muse Spark public preview, covering positioning, use cases and the call to action.</li>
+                                    <li>Wrote the landing page for a developer hackathon built around Muse Ember, Meta's low-cost execution model. I set the campaign concept around how much you can build on a small budget.</li>
+                                    <li>Turned technical model specs into benefit-led messaging that product and developer relations could reuse.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4>Results</h4>
+                                <!-- TODO(Harry): replace with real numbers, e.g. blog views, hackathon applications, sign-ups -->
+                                <ul class="case-results">
+                                    <li class="todo">Add a result, e.g. hackathon applications or blog reach</li>
+                                    <li class="todo">Add a second result</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="case-links">
+                            <!-- TODO(Harry): add the public URLs -->
+                            <a href="#" class="case-link todo-link">Muse Spark launch post</a>
+                            <a href="#" class="case-link todo-link">Muse Ember hackathon page</a>
                         </div>
                     </div>
-                    <div class="faq-answer">
-                        <p>I tie content back to business outcomes — <strong>organic traffic growth, keyword rankings, conversion rates, engagement metrics, and leads generated</strong>. I set up tracking from day one and report on the numbers that matter to stakeholders, not vanity metrics.</p>
+                </article>
+
+                <!-- PAYPAL -->
+                <article class="case" id="case-paypal">
+                    <div class="case-aside">
+                        <p class="case-client">PayPal</p>
+                        <p class="case-year">2026</p>
+                        <dl class="case-facts">
+                            <div><dt>My role</dt><dd>Developer marketing strategist and copywriter</dd></div>
+                            <div><dt>Channels</dt><dd>Paid search, display, LinkedIn, email, events, docs</dd></div>
+                            <div><dt>Audience</dt><dd>Developers, architects and technical buyers</dd></div>
+                        </dl>
+                    </div>
+                    <div class="case-body">
+                        <h3 class="case-title">A full-funnel developer campaign, from search ads to docs</h3>
+                        <p class="case-summary">PayPal Developer needed to win back attention from developers comparing payment APIs. I worked across the funnel, from paid acquisition and event promotion to documentation that keeps developers once they've integrated.</p>
+                        <div class="case-cols">
+                            <div>
+                                <h4>What I did</h4>
+                                <ul class="case-list">
+                                    <li>Wrote brand campaign copy for display, LinkedIn and paid search. Each line mapped to a messaging pillar and persona, with variants ready for A/B tests.</li>
+                                    <li>Built responsive search ad sets around Semrush keyword clusters, split into high-intent, comparison and defensive plays.</li>
+                                    <li>Wrote the email and social campaign driving developers to PayPal's sessions and team meet-up at fintech_devcon 2026.</li>
+                                    <li>Wrote a developer guide to handling payment errors (declines, timeouts, partial captures, disputes) for developer.paypal.com.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4>Results</h4>
+                                <!-- TODO(Harry): replace with real numbers, e.g. CTR, event RSVPs, guide traffic -->
+                                <ul class="case-results">
+                                    <li class="todo">Add a result, e.g. ad CTR or event RSVPs</li>
+                                    <li class="todo">Add a second result</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="case-links">
+                            <!-- TODO(Harry): add the public URLs -->
+                            <a href="#" class="case-link todo-link">Error handling guide</a>
+                            <a href="#" class="case-link todo-link">Campaign creative</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- JPM -->
+                <article class="case" id="case-jpm">
+                    <div class="case-aside">
+                        <p class="case-client">J.P. Morgan Payments</p>
+                        <p class="case-year">2026</p>
+                        <dl class="case-facts">
+                            <div><dt>My role</dt><dd>Content strategist and writer</dd></div>
+                            <div><dt>Channels</dt><dd>Insights articles, newsroom, video, email, developer docs</dd></div>
+                            <div><dt>Audience</dt><dd>Enterprise merchants and payments leaders</dd></div>
+                        </dl>
+                    </div>
+                    <div class="case-body">
+                        <h3 class="case-title">Agentic commerce thought leadership and the NRF 2026 launch</h3>
+                        <p class="case-summary">J.P. Morgan Payments wanted a clear point of view on AI agents that buy on a customer's behalf, and multi-channel content for its biggest retail trade show of the year. I worked with product marketing and compliance on both.</p>
+                        <div class="case-cols">
+                            <div>
+                                <h4>What I did</h4>
+                                <ul class="case-list">
+                                    <li>Planned and wrote a three-part Insights series on agentic commerce, covering trust, merchant readiness and infrastructure, with SEO and AEO metadata for every piece.</li>
+                                    <li>Created the series' central framework, a five-step trust layer for agent transactions (identity, authority, security, transaction, accountability), for design to turn into the lead visual.</li>
+                                    <li>Wrote video scripts, email sequences and newsroom copy for the Commerce Solutions launch at NRF 2026.</li>
+                                    <li>Wrote task-based developer docs for the payments developer portal.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4>Results</h4>
+                                <!-- TODO(Harry): replace with real numbers, e.g. article traffic, email open/CTR, booth meetings -->
+                                <ul class="case-results">
+                                    <li class="todo">Add a result, e.g. series traffic or email CTR</li>
+                                    <li class="todo">Add a second result</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="case-links">
+                            <a href="https://www.jpmorgan.com/payments/newsroom/commerce-solutions-nrf-2026" target="_blank" rel="noopener noreferrer" class="case-link">NRF 2026 launch</a>
+                            <!-- TODO(Harry): add the public URL for the agentic commerce series -->
+                            <a href="#" class="case-link todo-link">Agentic commerce series</a>
+                            <a href="https://developer.payments.jpmorgan.com/docs/commerce/optimization-protection/capabilities/tokenization" target="_blank" rel="noopener noreferrer" class="case-link">Tokenization docs</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Results ledger -->
+        <section class="section results" id="results" aria-labelledby="results-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="section-title" id="results-title">Results I can point to</h2>
+                    <p class="section-intro">Measured by the client or in GA4 and Search Console.</p>
+                </div>
+                <table class="ledger">
+                    <caption class="visually-hidden">Campaign results by client</caption>
+                    <thead>
+                        <tr><th scope="col">Change</th><th scope="col">What moved</th><th scope="col">Client</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="fig">+148%</td><td>Organic sessions after a content and AEO overhaul, with Google clicks doubling in four weeks</td><td>Learn Hieroglyphics (my own product)</td></tr>
+                        <tr><td class="fig">+42%</td><td>Organic blog traffic from an SEO content program</td><td>Solana Company</td></tr>
+                        <tr><td class="fig">+35%</td><td>Demo requests from a guide aimed at institutional buyers, now used by sales</td><td>BitGo</td></tr>
+                        <tr><td class="fig">+28%</td><td>Page conversions from a high-intent developer guide</td><td>Accesto</td></tr>
+                        <tr><td class="fig">3x</td><td>Engagement compared with earlier content, plus a #1 ranking for the target keyword</td><td>Rock Paper Reality</td></tr>
+                        <tr><td class="fig">$1.5M</td><td>Copying my portfolio across about 470 investors, built on content alone</td><td>eToro</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Earlier work -->
+        <section class="section archive" aria-labelledby="archive-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="section-title" id="archive-title">Earlier work</h2>
+                </div>
+                <ul class="archive-list">
+                    <li><a href="https://www.bitgo.com/resources/blog/what-is-a-multi-signature-wallet/" target="_blank" rel="noopener noreferrer"><span class="a-title">Multi-signature wallets and crypto security</span><span class="a-client">BitGo</span><span class="a-type">Thought leadership</span><span class="a-result">+35% demo requests</span></a></li>
+                    <li><a href="https://www.solanacompany.co/blogs/what-is-solana-used-for" target="_blank" rel="noopener noreferrer"><span class="a-title">What is Solana used for?</span><span class="a-client">Solana Company</span><span class="a-type">SEO content strategy</span><span class="a-result">+42% organic traffic</span></a></li>
+                    <li><a href="https://www.solanacompany.co/blogs/what-is-solana-staking" target="_blank" rel="noopener noreferrer"><span class="a-title">What is Solana staking?</span><span class="a-client">Solana Company</span><span class="a-type">SEO and AEO</span><span class="a-result">Top page on the site, featured snippet</span></a></li>
+                    <li><a href="https://rockpaperreality.com/insights/ar-use-cases/augmented-reality-for-events/" target="_blank" rel="noopener noreferrer"><span class="a-title">Augmented reality for events</span><span class="a-client">Rock Paper Reality</span><span class="a-type">SEO content</span><span class="a-result">#1 for target keyword</span></a></li>
+                    <li><a href="https://rockpaperreality.com/insights/ar-use-cases/augmented-reality-in-fashion/" target="_blank" rel="noopener noreferrer"><span class="a-title">Augmented reality in fashion</span><span class="a-client">Rock Paper Reality</span><span class="a-type">SEO content</span><span class="a-result">+45% session duration</span></a></li>
+                    <li><a href="https://accesto.com/blog/how-to-audit-your-php-codebase/" target="_blank" rel="noopener noreferrer"><span class="a-title">How to audit your PHP codebase</span><span class="a-client">Accesto</span><span class="a-type">Developer marketing</span><span class="a-result">+28% page conversions</span></a></li>
+                    <li><a href="https://www.bitgo.com/resources/blog/blockchain-infrastructure-as-a-service/" target="_blank" rel="noopener noreferrer"><span class="a-title">Blockchain infrastructure: build vs. buy</span><span class="a-client">BitGo</span><span class="a-type">Sales enablement</span><span class="a-result">Used in BD prospect calls</span></a></li>
+                    <li><a href="https://hqsoftwarelab.com/blog/virtual-reality-trends/" target="_blank" rel="noopener noreferrer"><span class="a-title">Top 10 VR trends of 2026</span><span class="a-client">HQSoftware</span><span class="a-type">Thought leadership</span><span class="a-result a-note">Inbound lead content</span></a></li>
+                    <li><a href="https://etoro.tw/4akUMcN" target="_blank" rel="noopener noreferrer"><span class="a-title">Shopify earnings review</span><span class="a-client">eToro</span><span class="a-type">Financial analysis</span><span class="a-result a-note">Published within 48 hours of earnings</span></a></li>
+                    <li><a href="https://docs.google.com/document/d/1umY5GoinPfY2StfxRSF0lV8_YjLIx9ZvLwF3ACKoKeM/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span class="a-title">Embedded payments deep dive</span><span class="a-client">White paper</span><span class="a-type">Strategic analysis</span><span class="a-result a-note">Written for executives and investors</span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section class="section services" id="services" aria-labelledby="services-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="section-title" id="services-title">What I can take on</h2>
+                    <p class="section-intro">Full-time, contract or by project. I can own one channel or run the whole program.</p>
+                </div>
+                <div class="service-grid">
+                    <div class="service">
+                        <h3>Content and SEO strategy</h3>
+                        <p>Audience and search research, topic clusters, editorial calendars and AEO, so you show up in Google and in AI assistants.</p>
+                    </div>
+                    <div class="service">
+                        <h3>Launches and campaigns</h3>
+                        <p>Positioning, messaging houses, landing pages, video scripts and event promotion for product launches and trade shows.</p>
+                    </div>
+                    <div class="service">
+                        <h3>Paid and social</h3>
+                        <p>Search ad sets built from keyword data, display and LinkedIn copy with test variants, and organic social.</p>
+                    </div>
+                    <div class="service">
+                        <h3>Lifecycle email</h3>
+                        <p>Nurture, onboarding, event and abandoned-checkout sequences in HubSpot or Mailchimp, tied to conversion goals.</p>
+                    </div>
+                    <div class="service">
+                        <h3>Developer marketing</h3>
+                        <p>Docs, guides and campaigns for technical audiences. I spent 18 months as a web developer at Cloudflare, so I know the reader.</p>
+                    </div>
+                    <div class="service">
+                        <h3>Analytics and AI operations</h3>
+                        <p>GA4 and Search Console reporting, plus AI content pipelines in Claude, n8n and Make that scale output without lowering quality.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="section-container">
-            <div class="contact-content" data-aos="fade-up">
-                <h2 class="contact-title">Let's Build Something Great Together</h2>
-                <p class="contact-description">
-                    Ready to take your content to the next level?
-                    <br><br>
-                    If you you'd like to learn more about me or talk about working together, reach out at <a href="mailto:contact@harryh.tech" class="contact-email">contact@harryh.tech</a>.
-                    <br><br>
-                    Thanks! 😄
-                </p>
+        <!-- About -->
+        <section class="section about" id="about" aria-labelledby="about-title">
+            <div class="wrap about-grid">
+                <h2 class="section-title" id="about-title">About</h2>
+                <div class="about-copy">
+                    <p class="about-lead">I'm Harry, a marketing strategist based in Bogotá and working remotely with teams in the US and Europe.</p>
+                    <p>I started as a writer and moved into strategy because I wanted to own the whole problem: who we're trying to reach, what they need to hear, which channel gets it to them, and whether it worked. I still make the work myself, which keeps my plans realistic.</p>
+                    <p>Outside client work I market my own products. Learn Hieroglyphics is a paid online course where I run the whole funnel, from SEO to Stripe checkout to abandoned-checkout emails. I'm also one of eToro's most-copied investors, an audience I built entirely through regular market commentary.</p>
+                    <dl class="about-facts">
+                        <div><dt>Tools</dt><dd>GA4, Search Console, Semrush, Ahrefs, HubSpot, Mailchimp, WordPress, Stripe, Claude, n8n, Make</dd></div>
+                        <div><dt>Languages</dt><dd>English (native), Spanish (fluent)</dd></div>
+                        <div><dt>Background</dt><dd>BA English Language and Literature, University of Essex. Member of the Chartered Institute for Securities and Investment.</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section faq" id="faq" aria-labelledby="faq-title">
+            <div class="wrap about-grid">
+                <h2 class="section-title" id="faq-title">Questions</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Are you a copywriter or a marketer?</summary>
+                        <p>Both, but I'm hired more and more for strategy. I can own the plan (positioning, channel mix, calendar and measurement) and then write, brief or manage the work that delivers it. At PayPal that meant paid search, display, email, event promotion and docs in a single engagement.</p>
+                    </details>
+                    <details>
+                        <summary>What industries do you know best?</summary>
+                        <p>Fintech and payments, SaaS and developer tools, AI and crypto. The methods I use (search research, messaging frameworks, lifecycle design and reporting) carry across industries, and I learn new ones quickly.</p>
+                    </details>
+                    <details>
+                        <summary>How do you measure success?</summary>
+                        <p>I start from the business goal, whether that's pipeline, sign-ups, demo requests or retention, and work back to the leading indicators. I set up tracking in GA4 and Search Console from day one and report the numbers stakeholders care about.</p>
+                    </details>
+                    <details>
+                        <summary>Are you open to full-time roles?</summary>
+                        <p>Yes. I'm open to full-time content, growth and product marketing roles, as well as contract and project work.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="wrap">
+                <h2 class="contact-title" id="contact-title">Have a launch, a campaign or a role to fill?</h2>
+                <a class="contact-email" href="mailto:contact@harryh.tech">contact@harryh.tech</a>
                 <div class="contact-links">
-                    <a href="https://www.linkedin.com/in/harry-harrison/" class="contact-btn secondary" target="_blank" rel="noopener">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                            <rect x="2" y="9" width="4" height="12"/>
-                            <circle cx="4" cy="4" r="2"/>
-                        </svg>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://drive.google.com/file/d/1x9jJyMCsBz6ntd-fJBoHP0MfqsppEa3x/view?usp=sharing" class="contact-btn secondary" target="_blank" rel="noopener noreferrer">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <polyline points="10 9 9 9 8 9"/>
-                        </svg>
-                        <span>View Resume</span>
-                    </a>
+                    <a href="https://www.linkedin.com/in/harry-harrison/" target="_blank" rel="noopener noreferrer" class="btn btn-line-inverse">LinkedIn</a>
+                    <a href="https://drive.google.com/file/d/1x9jJyMCsBz6ntd-fJBoHP0MfqsppEa3x/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-line-inverse">Resume</a>
                 </div>
             </div>
-            <div class="contact-visual" data-aos="fade-left">
-                <div class="contact-decoration">
-                    <div class="deco-circle circle-1"></div>
-                    <div class="deco-circle circle-2"></div>
-                    <div class="deco-circle circle-3"></div>
-                    <div class="contact-center-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path class="center-pen" d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
-                            <path class="center-pen-line" d="M15 5l4 4"/>
-                        </svg>
-                    </div>
-                    <span class="floating-label label-1">Blogs</span>
-                    <span class="floating-label label-2">Emails</span>
-                    <span class="floating-label label-3">Scripts</span>
-                    <span class="floating-label label-4">Docs</span>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-left">
-                <p class="footer-tagline">Currently crafting <span class="footer-typing" id="footer-typing"></span><span class="typing-cursor">|</span></p>
-            </div>
-            <div class="footer-center">
-                <div class="footer-easter-egg" id="footer-egg" title="Click me!">
-                    <span class="egg-icon">H</span>
-                </div>
-            </div>
-            <div class="footer-links">
-                <a href="#hero">Back to Top ↑</a>
-            </div>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>&copy; <span id="year">2026</span> Harry Harrison</p>
+            <a href="#top">Back to top</a>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
