@@ -971,3 +971,81 @@ document.querySelectorAll('[data-case-toggle]').forEach((head) => {
         emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
     });
 })();
+
+// ===== Testimonials carousel =====
+(() => {
+    const root = document.querySelector('.t-carousel');
+    if (!root) return;
+    const slides = Array.from(root.querySelectorAll('.t-slide'));
+    const dotsWrap = root.querySelector('.t-dots');
+    const bar = root.querySelector('.t-progress span');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DURATION = 6000;
+    let current = 0;
+    let paused = false;
+    let elapsed = 0;
+    let last = performance.now();
+
+    const dots = slides.map((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 't-dot' + (i === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+        dot.addEventListener('click', () => show(i));
+        dotsWrap.appendChild(dot);
+        return dot;
+    });
+
+    function show(i) {
+        current = (i + slides.length) % slides.length;
+        slides.forEach((s, j) => {
+            const on = j === current;
+            s.classList.toggle('is-active', on);
+            s.setAttribute('aria-hidden', String(!on));
+        });
+        dots.forEach((d, j) => d.classList.toggle('is-active', j === current));
+        elapsed = 0;
+    }
+
+    root.querySelector('.t-prev').addEventListener('click', () => show(current - 1));
+    root.querySelector('.t-next').addEventListener('click', () => show(current + 1));
+    root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') show(current + 1);
+        if (e.key === 'ArrowLeft') show(current - 1);
+    });
+
+    // Swipe on touch screens
+    let startX = null;
+    root.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; paused = true; }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+        if (startX !== null) {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+        }
+        startX = null;
+        paused = false;
+    }, { passive: true });
+
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', () => { paused = false; });
+
+    if (reduceMotion) {
+        bar.parentElement.style.display = 'none';
+        return;
+    }
+
+    // Autoplay with a progress bar that pauses while hovered or focused
+    const tick = (now) => {
+        const dt = now - last;
+        last = now;
+        if (!paused && !document.hidden) {
+            elapsed += dt;
+            if (elapsed >= DURATION) show(current + 1);
+        }
+        bar.style.width = Math.min(100, (elapsed / DURATION) * 100) + '%';
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+})();
