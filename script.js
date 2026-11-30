@@ -224,8 +224,8 @@ if (window.innerWidth > 768) {
         cursor.style.top = mouseY + 'px';
 
         setTimeout(() => {
-            cursorFollower.style.left = mouseX - 20 + 'px';
-            cursorFollower.style.top = mouseY - 20 + 'px';
+            cursorFollower.style.left = mouseX + 'px';
+            cursorFollower.style.top = mouseY + 'px';
         }, 50);
     });
 
@@ -243,7 +243,7 @@ if (window.innerWidth > 768) {
     animateTrails();
 
     // Cursor hover effects
-    const hoverElements = document.querySelectorAll('a, button, .work-card, .faq-item, .skill-card');
+    const hoverElements = document.querySelectorAll('a, button, .work-card, .faq-item, .skill-card, .case-head');
     hoverElements.forEach(el => {
         el.addEventListener('mouseenter', () => {
             cursor.classList.add('active');
@@ -856,4 +856,56 @@ document.querySelectorAll('a.todo-link[href="#"]').forEach((link) => {
     track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
     window.addEventListener('resize', update);
     update();
+})();
+
+// ===== Recent Work dropdowns =====
+document.querySelectorAll('[data-case-toggle]').forEach((head) => {
+    const card = head.closest('.case-card');
+    const btn = head.querySelector('.case-toggle');
+    const name = card.querySelector('.case-client').textContent;
+
+    head.addEventListener('click', () => {
+        const open = card.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', (open ? 'Hide details for ' : 'Show details for ') + name);
+    });
+});
+
+// ===== Click burst: a ring, sparks and a marketing emoji wherever you click =====
+(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const emojis = ['🚀', '📈', '🎯', '💡', '✨', '📣', '💰', '🔥'];
+
+    const spawn = (className, x, y, styles, life) => {
+        const el = document.createElement('div');
+        el.className = className;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        Object.entries(styles || {}).forEach(([k, v]) => el.style.setProperty(k, v));
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), life);
+        return el;
+    };
+
+    document.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        const { clientX: x, clientY: y } = e;
+
+        spawn('click-ring', x, y, null, 650);
+
+        const sparks = 10;
+        for (let i = 0; i < sparks; i++) {
+            const angle = (Math.PI * 2 * i) / sparks + Math.random() * 0.4;
+            const dist = 40 + Math.random() * 35;
+            spawn('click-spark', x, y, {
+                '--dx': Math.cos(angle) * dist + 'px',
+                '--dy': Math.sin(angle) * dist + 'px'
+            }, 750);
+        }
+
+        const emoji = spawn('click-emoji', x, y - 10, {
+            '--rot': (Math.random() * 30 - 15).toFixed(1) + 'deg'
+        }, 1150);
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    });
 })();
