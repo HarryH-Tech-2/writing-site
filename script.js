@@ -3,8 +3,8 @@ const themeToggle = document.getElementById('theme-toggle');
 const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
 const htmlElement = document.documentElement;
 
-// Check for saved theme preference or default to dark
-const savedTheme = localStorage.getItem('theme') || 'dark';
+// Check for saved theme preference or default to light
+const savedTheme = localStorage.getItem('theme') || 'light';
 htmlElement.setAttribute('data-theme', savedTheme);
 updateMobileThemeText(savedTheme);
 
@@ -83,6 +83,18 @@ AOS.init({
     once: true,
     offset: 50
 });
+
+// AOS measures trigger points once. Re-measure whenever the page height changes
+// (images loading, work filters, Recent Work dropdowns) so lower sections still animate in.
+(() => {
+    let timer;
+    const refresh = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => AOS.refresh(), 150);
+    };
+    window.addEventListener('load', refresh);
+    if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(document.body);
+})();
 
 // ===== Particles.js Configuration - Futuristic Blue =====
 const isDarkMode = () => htmlElement.getAttribute('data-theme') !== 'light';
@@ -365,7 +377,7 @@ filterBtns.forEach(btn => {
         requestAnimationFrame(() => {
             workCards.forEach((card) => {
                 const category = card.getAttribute('data-category');
-                if (filter === 'all' || category === filter) {
+                if (filter === 'all' || category.split(' ').includes(filter)) {
                     card.classList.remove('hidden');
                     card.style.animation = `fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards ${visibleIndex * 0.05}s`;
                     visibleIndex++;
@@ -979,6 +991,7 @@ document.querySelectorAll('[data-case-toggle]').forEach((head) => {
     const slides = Array.from(root.querySelectorAll('.t-slide'));
     const dotsWrap = root.querySelector('.t-dots');
     const bar = root.querySelector('.t-progress span');
+    const count = root.querySelector('.t-count');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const DURATION = 6000;
     let current = 0;
@@ -1004,6 +1017,7 @@ document.querySelectorAll('[data-case-toggle]').forEach((head) => {
             s.setAttribute('aria-hidden', String(!on));
         });
         dots.forEach((d, j) => d.classList.toggle('is-active', j === current));
+        if (count) count.innerHTML = '<b>' + String(current + 1).padStart(2, '0') + '</b> / ' + String(slides.length).padStart(2, '0');
         elapsed = 0;
     }
 
@@ -1048,4 +1062,80 @@ document.querySelectorAll('[data-case-toggle]').forEach((head) => {
         requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+})();
+
+// ===== Side project modals =====
+(() => {
+    const track = document.querySelector('.carousel-track');
+    if (!track) return;
+
+    const open = (card) => {
+        const modal = document.getElementById(card.dataset.modal);
+        if (!modal || modal.open) return;
+        modal.showModal();
+        document.body.classList.add('modal-open');
+    };
+
+    track.addEventListener('click', (e) => {
+        const card = e.target.closest('.project-card[data-modal]');
+        if (!card || card.classList.contains('is-clone')) return;
+        if (e.target.closest('a')) return; // let "Visit site" links work as normal
+        open(card);
+    });
+
+    document.querySelectorAll('.project-modal').forEach((modal) => {
+        modal.querySelector('.pm-close').addEventListener('click', () => modal.close());
+        // Clicking the dimmed backdrop (the dialog element itself, outside the inner panel) closes it.
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.close();
+        });
+        modal.addEventListener('close', () => document.body.classList.remove('modal-open'));
+    });
+})();
+
+// ===== Navbar: sliding pill highlights the section you're in (and follows hover) =====
+(() => {
+    const wrap = document.querySelector('.nav-links');
+    if (!wrap) return;
+    const links = Array.from(wrap.querySelectorAll('.nav-link'));
+    const pill = document.createElement('span');
+    pill.className = 'nav-indicator';
+    wrap.prepend(pill);
+
+    let active = null;
+    const moveTo = (link) => {
+        if (!link) { pill.style.opacity = '0'; return; }
+        pill.style.opacity = '1';
+        pill.style.width = link.offsetWidth + 'px';
+        pill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+    };
+    const setActive = (link) => {
+        active = link;
+        links.forEach((l) => l.classList.toggle('is-active', l === link));
+        moveTo(link);
+    };
+
+    const sections = links
+        .map((l) => [l, document.querySelector(l.getAttribute('href'))])
+        .filter(([, s]) => s);
+
+    const onScroll = () => {
+        const y = window.scrollY + 140;
+        let current = null;
+        sections.forEach(([l, s]) => { if (s.offsetTop <= y) current = l; });
+        if (current !== active) setActive(current);
+    };
+
+    links.forEach((l) => {
+        l.addEventListener('mouseenter', () => {
+            links.forEach((x) => x.classList.toggle('is-active', x === l));
+            moveTo(l);
+        });
+    });
+    wrap.addEventListener('mouseleave', () => setActive(active));
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => moveTo(active));
+    window.addEventListener('load', onScroll);
+    onScroll();
 })();
