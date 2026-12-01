@@ -962,7 +962,7 @@ document.querySelectorAll('[data-case-toggle]').forEach((head) => {
     };
 
     document.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
+        if (e.button !== 0 || e.pointerType === 'touch') return;
         const { clientX: x, clientY: y } = e;
 
         spawn('click-ring', x, y, null, 650);
