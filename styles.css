@@ -104,6 +104,7 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 100px;
     overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -111,7 +112,10 @@ body {
     background: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
+    /* clip (not hidden) so body never becomes its own scroll box; a nested
+       scroller here swallows the first wheel ticks before the page moves */
     overflow-x: hidden;
+    overflow-x: clip;
     cursor: none;
     transition: background-color 0.5s ease, color 0.5s ease;
 }
@@ -2214,7 +2218,9 @@ a {
 
 .footer-aurora {
     position: absolute;
-    inset: 20% 0 0 0;
+    /* grow downward from the top only, and leave room so scale(1.08) stays inside the footer */
+    inset: 20% 0 6% 0;
+    transform-origin: 50% 0;
     pointer-events: none;
     background:
         radial-gradient(40% 60% at 20% 60%, rgba(14, 165, 233, 0.22), transparent 70%),
