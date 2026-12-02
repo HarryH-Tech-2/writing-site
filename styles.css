@@ -42,6 +42,9 @@
     --shadow-metallic: 0 10px 40px rgba(0, 0, 0, 0.3);
     --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(14, 165, 233, 0.1);
     --shadow-neon: 0 0 5px #0ea5e9, 0 0 10px #0ea5e9, 0 0 20px #0ea5e9, 0 0 40px #0ea5e9;
+    /* Featured Work cards: same shape at rest and on hover so the shadow fades rather than pops */
+    --shadow-workcard-rest: 0 10px 30px -12px rgba(14, 165, 233, 0), 0 0 0 rgba(14, 165, 233, 0);
+    --shadow-workcard-hover: 0 22px 45px -14px rgba(14, 165, 233, 0.45), 0 0 40px rgba(14, 165, 233, 0.18);
 
     /* Particles */
     --particles-color: #0ea5e9;
@@ -85,6 +88,8 @@
     --shadow-metallic: 0 10px 40px rgba(0, 0, 0, 0.1);
     --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.1), 0 0 20px rgba(2, 132, 199, 0.05);
     --shadow-neon: 0 0 5px #0284c7, 0 0 10px rgba(2, 132, 199, 0.5), 0 0 20px rgba(2, 132, 199, 0.3);
+    --shadow-workcard-rest: 0 10px 30px -12px rgba(2, 132, 199, 0), 0 0 0 rgba(2, 132, 199, 0);
+    --shadow-workcard-hover: 0 22px 45px -14px rgba(2, 132, 199, 0.32), 0 0 36px rgba(2, 132, 199, 0.14);
 
     --particles-color: #0284c7;
     --particles-line-color: #0369a1;
@@ -1559,7 +1564,11 @@ a {
     border-radius: 20px;
     overflow: hidden;
     position: relative;
-    transition: var(--transition-medium);
+    box-shadow: var(--shadow-workcard-rest);
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     backdrop-filter: blur(10px);
 }
 
@@ -1597,7 +1606,7 @@ a {
 .work-card:hover {
     transform: translateY(-10px);
     border-color: transparent;
-    box-shadow: var(--shadow-glow), var(--shadow-card);
+    box-shadow: var(--shadow-workcard-hover);
 }
 
 .work-card:hover::before {
@@ -2477,6 +2486,12 @@ a {
 
 [data-aos].aos-animate {
     opacity: 1;
+}
+
+/* AOS limits transitions to opacity/transform, which made the Featured Work
+   hover shadow snap on and off; let it (and the border) ease with the card */
+.work-grid > .work-card[data-aos][data-aos] {
+    transition-property: transform, opacity, box-shadow, border-color;
 }
 
 /* ===== Scrollbar ===== */
