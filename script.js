@@ -255,7 +255,7 @@ if (window.innerWidth > 768) {
     animateTrails();
 
     // Cursor hover effects
-    const hoverElements = document.querySelectorAll('a, button, .work-card, .faq-item, .skill-card, .case-head');
+    const hoverElements = document.querySelectorAll('a, button, .work-card, .faq-item, .skill-card, .case-card');
     hoverElements.forEach(el => {
         el.addEventListener('mouseenter', () => {
             cursor.classList.add('active');
@@ -572,11 +572,6 @@ window.addEventListener('load', () => {
     document.body.style.opacity = '1';
     revealText();
 
-    // Add electric pulse to featured cards
-    const featuredCards = document.querySelectorAll('.work-card.featured');
-    featuredCards.forEach(card => {
-        card.style.animation = 'electricPulse 3s ease-in-out infinite';
-    });
 });
 
 // ===== Intersection Observer for Section Animations =====
@@ -932,13 +927,18 @@ document.querySelectorAll('a.todo-link[href="#"]').forEach((link) => {
     updateDots();
 })();
 
-// ===== Recent Work dropdowns =====
-document.querySelectorAll('[data-case-toggle]').forEach((head) => {
-    const card = head.closest('.case-card');
-    const btn = head.querySelector('.case-toggle');
+// ===== Recent Work dropdowns: the whole card opens and closes =====
+document.querySelectorAll('.case-card').forEach((card) => {
+    const btn = card.querySelector('.case-toggle');
+    if (!btn) return;
     const name = card.querySelector('.case-client').textContent;
 
-    head.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
+        // Let links (and other controls) inside the card do their own thing.
+        const control = e.target.closest('a, button, input, select, textarea, label');
+        if (control && control !== btn) return;
+        // Don't toggle when the reader is selecting text.
+        if (String(window.getSelection()).length) return;
         const open = card.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(open));
         btn.setAttribute('aria-label', (open ? 'Hide details for ' : 'Show details for ') + name);
@@ -1138,4 +1138,21 @@ document.querySelectorAll('[data-case-toggle]').forEach((head) => {
     window.addEventListener('resize', () => moveTo(active));
     window.addEventListener('load', onScroll);
     onScroll();
+})();
+
+// ===== Marquee: fill each half wider than the screen so the loop never runs dry =====
+(() => {
+    const track = document.querySelector('.marquee-track');
+    if (!track) return;
+    const groups = track.querySelectorAll('.marquee-group');
+    const icons = Array.from(groups[0].children).map((el) => el.cloneNode(true));
+    const fill = () => {
+        while (groups[0].scrollWidth < window.innerWidth + 200) {
+            groups.forEach((g) => icons.forEach((el) => g.appendChild(el.cloneNode(true))));
+        }
+        // Keep a steady speed (~30px/s, as before) however long the strip is.
+        track.style.animationDuration = Math.round(groups[0].scrollWidth / 30) + 's';
+    };
+    fill();
+    window.addEventListener('resize', fill);
 })();
