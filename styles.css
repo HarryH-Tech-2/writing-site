@@ -4159,3 +4159,27 @@ body.modal-open {
 .faq-item.active .faq-answer {
     max-height: 1200px;
 }
+
+/* ===== Mobile: navbar keeps its size on scroll, burger links lower and smaller, footer columns spread ===== */
+@media (max-width: 900px) {
+    .navbar.scrolled {
+        padding: 1rem 2rem;
+    }
+
+    .mobile-menu {
+        padding-top: 5rem;
+        gap: 1.6rem;
+    }
+
+    .mobile-link {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+}
